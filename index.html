@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
@@ -641,8 +641,8 @@ function trailLine(g,pts,ex,ey,c,t,hot,st){g.lineJoin='round';g.lineCap='round';
   g.setLineDash([2,9]);g.lineDashOffset=RM?0:-t*24;g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2.5;g.stroke();g.setLineDash([]);g.lineDashOffset=0}
 
 /* ---------- size ---------- */
-let vw=0,vh=0,dpr=1,zb=1,zoom=0;
-function resize(){dpr=Math.min(2,devicePixelRatio||1);vw=innerWidth;vh=innerHeight;cv.width=vw*dpr|0;cv.height=vh*dpr|0;zb=clamp(Math.min(vw,vh*1.3)/560,.7,1.15);const w=vw<520?112:vh<430?104:vh<560?136:165;mm.width=w*dpr|0;mm.height=w*2/3*dpr|0;mm.style.width=w+'px';mm.style.height=w*2/3+'px'}
+let vw=0,vh=0,dpr=1,zb=1,zoom=0,sharp=2,slowT=0,slowN=0;
+function resize(){dpr=Math.min(sharp,devicePixelRatio||1);vw=innerWidth;vh=innerHeight;cv.width=vw*dpr|0;cv.height=vh*dpr|0;zb=clamp(Math.min(vw,vh*1.3)/560,.7,1.15);const w=vw<520?112:vh<430?104:vh<560?136:165;mm.width=w*dpr|0;mm.height=w*2/3*dpr|0;mm.style.width=w+'px';mm.style.height=w*2/3+'px'}
 addEventListener('resize',resize);
 const fit=(c,w,h)=>{const a=Math.round(w*dpr),b=Math.round(h*dpr);if(c.width!==a||c.height!==b){c.width=a;c.height=b}};
 
@@ -1109,7 +1109,9 @@ function step(dt){
   if(state==='count'){countT-=dt;const c=Math.max(0,Math.ceil(countT));if(c!==lastCount){lastCount=c;if(c>0){big.textContent=c;sfx.beep(440)}else{big.textContent=TT.start;sfx.beep(880);floats.push({x:me.x,y:me.y-44,txt:at?TT.sea[seaOf().k][1]:mdone?TT.out:matchMedia('(pointer:coarse)').matches?TT.touch:TT.mouse,col:'#fff27a',t:-.6,big:1})}}if(countT<=-.6){state='play';big.hidden=true}}
   if(state==='play'){const v=pct(me.id);if(v>topPct)topPct=v;if(rv&&!HOST.portal)rvTick(dt);}
   boardT-=dt}
-function loop(now){requestAnimationFrame(loop);const fd=clamp((now-last)/1000||0,0,.25);last=Math.max(last,now);nowT=now/1000;let r=paused||busy?0:fd;while(r>1e-6){const s=Math.min(.05,r);r-=s;step(s)}
+/* a phone that stays under 28 frames a second gets a slightly softer picture, twice at most */
+function soften(fd){if(state!=='play'||paused||busy||dpr<=1.1){slowT=slowN=0;return}slowT+=fd;if(++slowN<80)return;if(slowT/slowN>.036){sharp=dpr>1.5?1.5:1.1;resize()}slowT=slowN=0}
+function loop(now){requestAnimationFrame(loop);const fd=clamp((now-last)/1000||0,0,.25);soften(fd);last=Math.max(last,now);nowT=now/1000;let r=paused||busy?0:fd;while(r>1e-6){const s=Math.min(.05,r);r-=s;step(s)}
   const f=me||players[0],kk=Math.min(1,fd*5);cam.x+=(f.x-cam.x)*kk;cam.y+=(f.y-cam.y)*kk;
   const zt=zb*(me&&state!=='attract'?1-.22*clamp(pct(me.id)/40,0,1):1);zoom+=(zt-zoom)*Math.min(1,fd*1.5);
   draw(nowT);music();
