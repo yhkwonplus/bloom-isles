@@ -64,6 +64,7 @@ select.back option{color:#0f2f47;background:#fff}
 #plate{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px}
 #cname{font-weight:400;font-size:24px;line-height:1.1;text-align:center;text-shadow:2px 0 #0b3a66,-2px 0 #0b3a66,0 2px #0b3a66,0 -2px #0b3a66,2px 2px #0b3a66,-2px 2px #0b3a66,2px -2px #0b3a66,-2px -2px #0b3a66,0 4px #0b3a66}
 #csk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}#csk span{display:inline-flex;align-items:center;gap:4px;padding:2px 10px 2px 7px;border-radius:12px;background:rgba(7,44,82,.7);color:#fff;font-size:15px;line-height:1.3}#csk svg{width:18px;height:18px}#csk:empty{display:none}
+.ch{position:relative}.ts{position:absolute;right:5px;top:5px;display:flex;flex-direction:column;gap:3px}.ts svg{width:22px;height:22px;padding:3px;border-radius:50%;background:rgba(7,44,82,.78)}
 #plate #lockmsg{background:rgba(7,44,82,.7);border-radius:18px;padding:4px 14px;min-height:36px;max-width:100%}
 #lockmsg:has(>span:empty):not(:has(>button:not([hidden]))){visibility:hidden}
 #plate #lockmsg button{margin-right:-8px}
@@ -271,7 +272,8 @@ h2{font-size:15px;font-weight:400;color:var(--soft);margin:16px 0 8px}
 @media(max-width:400px),(max-height:420px){:root:not(:lang(ko)) .ch b{font-size:15px}:root:lang(de) .ch b{font-size:14px}}
 @media(max-height:520px){#wonpv{height:88px}}
 @media(max-height:380px){#wonpv{height:60px}}
-@media(min-width:480px) and (max-height:520px){#won .card{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:center;width:min(700px,100%)}#won h1{grid-column:1/-1}#won #wonpv{grid-area:2/1/4/2;height:min(34vh,150px)}#wS{grid-area:4/1/6/2;margin-top:4px}#wL{grid-area:2/2;justify-self:center}#wN{grid-area:3/2}#wGo{grid-area:4/2}#wStay{grid-area:5/2}}
+@media(max-width:479px) and (max-height:620px){#wonpv{height:88px}#wS svg{width:36px;height:36px}#wS svg:nth-child(2){width:42px;height:42px}}
+@media(min-width:480px) and (max-height:640px){#won .card{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:center;width:min(700px,100%)}#won h1{grid-column:1/-1}#won #wonpv{grid-area:2/1/4/2;height:min(34vh,150px)}#wS{grid-area:4/1/6/2;margin-top:4px}#wL{grid-area:2/2;justify-self:center}#wN{grid-area:3/2}#wDbl{grid-area:4/1}#wGo{grid-area:4/2}#wStay{grid-area:5/2}#won .card:has(#wDbl:not([hidden])) #wS{grid-area:5/1}#won .card:has(#wDbl:not([hidden])) #wonpv{height:min(30vh,130px)}}
 @media(max-width:599px) and (min-height:421px){.portal .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.portal .acts .big{grid-column:1/-1}.portal .acts .big:has(+.gold[hidden])~.ghost{grid-column:1/-1}.portal .acts .gold,.portal .acts .ghost{font-size:17px;line-height:1.15;min-height:54px;margin-top:0;padding:4px 8px}}
 @media(max-width:599px) and (min-height:421px) and (max-height:600px){.portal #elead{display:none}.portal #endpv{height:56px}}
 @media(max-height:700px) and (max-aspect-ratio:1/1){#elead{display:none}#endpv{height:84px}.nextup{margin-top:7px;padding:5px 10px;font-size:14px;line-height:1.2}.nextup>img,.nextup>svg{width:40px;height:40px}.nextup .bar{margin-top:4px;height:9px}}
@@ -372,7 +374,7 @@ h2{font-size:15px;font-weight:400;color:var(--soft);margin:16px 0 8px}
     <div id="wS" class="st3" aria-hidden="true"></div>
     <p id="wL" class="med"><svg aria-hidden="true"><use href="#i-medal"/></svg><span></span></p>
     <p id="wN" class="lead"></p>
-    <button id="wGo" class="big" data-t="wGo"></button><button id="wStay" class="ghost" data-t="wStay"></button>
+    <button id="wDbl" class="gold" hidden><svg aria-hidden="true"><use href="#i-clap"/></svg><span></span></button><button id="wGo" class="big" data-t="wGo"></button><button id="wStay" class="ghost" data-t="wStay"></button>
   </div>
 </div>
 <div id="over" class="ov" hidden>
@@ -1105,7 +1107,7 @@ function enter(p,c,from){const q=trailOf[c];if(q>=0&&q!==p.id)cut(players[q],p);
 /* ---------- input ---------- */
 const inp={px:0,py:0,ax:0,ay:0,drag:false,mouse:false,touch:null,keys:new Set(),kb:false},fingers=new Map(),STICK=44;
 const KEYS={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]};
-const grab=(id,x,y,drag)=>Object.assign(inp,{touch:id,px:x,py:y,ax:x,ay:y,drag,kb:false});
+const grab=(id,x,y,drag)=>Object.assign(inp,{touch:id,px:x,py:y,ax:x,ay:y,drag,kb:false,t:nowT});
 cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){Object.assign(inp,{mouse:true,px:e.clientX,py:e.clientY,kb:false});return}if(e.isPrimary)fingers.clear();fingers.set(e.pointerId,[e.clientX,e.clientY]);grab(e.pointerId,e.clientX,e.clientY,false)});
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){inp.mouse=true;inp.kb=false;inp.px=e.clientX;inp.py=e.clientY;return}if(!fingers.has(e.pointerId))return;fingers.set(e.pointerId,[e.clientX,e.clientY]);if(e.pointerId!==inp.touch)return;
   inp.px=e.clientX;inp.py=e.clientY;const x=inp.px-inp.ax,y=inp.py-inp.ay,d=Math.hypot(x,y);if(d>12)inp.drag=true;if(d>STICK){inp.ax=inp.px-x/d*STICK;inp.ay=inp.py-y/d*STICK}});
@@ -1115,7 +1117,7 @@ cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(busy||state!=='play'&&state!=='count')return;if(!e.repeat&&!rv&&(e.code==='Escape'||e.code==='Space'||e.code==='KeyP')){e.preventDefault();pause(!paused);return}if(!paused&&KEYS[e.code]){inp.keys.add(e.code);inp.kb=true;e.preventDefault()}});
 addEventListener('keyup',e=>inp.keys.delete(e.code));
-function steerMe(){if(inp.kb){if(inp.keys.size){let x=0,y=0;inp.keys.forEach(k=>{x+=KEYS[k][0];y+=KEYS[k][1]});if(x||y)me.tgt=Math.atan2(y,x)}}else if(inp.touch!==null&&inp.drag){const x=inp.px-inp.ax,y=inp.py-inp.ay;if(x*x+y*y>64)me.tgt=Math.atan2(y,x)}else if(inp.mouse||inp.touch!==null){const sx=vw/2+(me.x-cam.x)*zoom,sy=vh/2+(me.y-cam.y)*zoom,dx=inp.px-sx,dy=inp.py-sy;if(dx*dx+dy*dy>200)me.tgt=Math.atan2(dy,dx)}}
+function steerMe(){if(inp.kb){if(inp.keys.size){let x=0,y=0;inp.keys.forEach(k=>{x+=KEYS[k][0];y+=KEYS[k][1]});if(x||y)me.tgt=Math.atan2(y,x)}}else if(inp.touch!==null&&inp.drag){const x=inp.px-inp.ax,y=inp.py-inp.ay;if(x*x+y*y>64)me.tgt=Math.atan2(y,x)}else if(inp.mouse||inp.touch!==null&&!(nowT-inp.t<.14)){const sx=vw/2+(me.x-cam.x)*zoom,sy=vh/2+(me.y-cam.y)*zoom,dx=inp.px-sx,dy=inp.py-sy;if(dx*dx+dy*dy>200)me.tgt=Math.atan2(dy,dx)}}
 
 /* ---------- missions: three at a time, a medal for each, new captains for medals ---------- */
 const MIS={
@@ -1148,7 +1150,7 @@ function missions(){if(!mis.length||me.dead)return;const P=pct(me.id);
   misUI()}
 /* the sea is won: medals, and the next sea opens. Staying is fine too, there is no end to a sea */
 function conquer(){won=true;quick=0;run.st=1;stars[at]=Math.max(1,stars[at]||0);const f=at===voy,n=f?10:3;if(f)voy++;medals+=n;run.med+=n;run.peak=Math.max(run.peak||0,topPct);best=Math.max(best,Math.round(topPct*10)/10);state='won';playing(false);inp.keys.clear();sfx.win();points(15);HOST.mark?.('sea',String(at+1),'complete');saveLS();
-  $('wT').textContent=TT.wT(seaName());$('wL').lastChild.textContent=TT.wL(n);$('wS').innerHTML=starRow(stars[at]);$('wStay').textContent=stars[at]<3?TT.sGo(stars[at]+1,starAt(stars[at])):TT.wStay;$('hmed').textContent=medals;$('wN').textContent=TT.wN(seaName(at+1),TT.sea[seaOf(at+1).k][1]);$('won').hidden=false;$('wGo').focus()}
+  $('wT').textContent=TT.wT(seaName());$('wL').lastChild.textContent=TT.wL(n);$('wS').innerHTML=starRow(stars[at]);$('wStay').textContent=stars[at]<3?TT.sGo(stars[at]+1,starAt(stars[at])):TT.wStay;$('wDbl').hidden=!f;$('wDbl').lastChild.textContent=TT.dbl(n,!prefs.adFree&&!HOST.portal);if(f)HOST.mark?.('rewarded','sea-medals','visible');$('hmed').textContent=medals;$('wN').textContent=TT.wN(seaName(at+1),TT.sea[seaOf(at+1).k][1]);$('won').hidden=false;$('wGo').focus()}
 /* the island grows on past the goal: a second and a third star, five medals for each new one */
 function moreStars(P){const k=run.st||1;if(k>2||P<starAt(k)||me.trail.length)return;run.st=k+1;const f=(stars[at]||0)<=k;if(f)stars[at]=k+1;sfx.win();quake=Math.max(quake,.2);wave1(me.x,me.y,260,'#ffd23f',.8);burst(me.x,me.y,'#ffd23f',44,'star');f?earn(5,TT.sN(k+1)+' '+TT.wL(5)):cheer(TT.sN(k+1),'#fff27a')}
 const starRow=n=>[0,1,2].map(i=>`<svg class="${i<n?'':'un'}" aria-hidden="true"><use href="#i-st"/></svg>`).join('');
@@ -1423,8 +1425,8 @@ $('seas').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!
 const isOpen=k=>(tab==='trail'?openT:tab==='bud'?met:opened).has(k),itemOf=k=>tab==='trail'?TK[k]:tab==='bud'?BK[k]:CH[k],ready=c=>c.stamp?stamps>=c.stamp:medals>=c.cost;
 const nameOf=c=>tab==='trail'?TT.tra(c):tab==='bud'?TT.bud[c.k]:TT.cap(c);
 function buildTiles(){$('tabs').innerHTML=TABS.map(k=>`<button data-k="${k}" aria-pressed="${k===tab}">${TT.tabs[k]}</button>`).join('');
-  $('chars').innerHTML=(tab==='trail'?TRAILS:tab==='bud'?BUDS:CHARS).map(c=>`<button class="ch" data-k="${c.k}" style="--c:${c.c||'#2f9cf0'}"><canvas aria-hidden="true"></canvas><b>${tab==='isle'?c.isle:tab==='bud'?TT.bud[c.k]:c.name}</b><small></small></button>`).join('');tiles=[...$('chars').children];tilesUI();pick()}
-function tilesUI(){for(const b of tiles){const c=itemOf(b.dataset.k),no=!isOpen(c.k),sub=tab==='char'?c.animal:tab==='isle'?TT.isleOf(c):tab==='bud'?TT.sea[c.sea][0]:TT.tabs.trail,lock=tab==='bud'?sub:c.q!==undefined?TT.road(c.q):c.stamp?TT.stp(c.stamp):TT.med(c.cost);b.classList.toggle('locked',no);b.classList.toggle('can',no&&ready(c));b._d=0;b.setAttribute('aria-label',(tab==='isle'?c.isle:nameOf(c))+(no?tab==='bud'?', '+sub:TT.lockA(lock):''));b.lastChild.innerHTML=no?`<svg aria-hidden="true"><use href="#i-lock"/></svg>${lock}`:sub}
+  $('chars').innerHTML=(tab==='trail'?TRAILS:tab==='bud'?BUDS:CHARS).map(c=>`<button class="ch" data-k="${c.k}" style="--c:${c.c||'#2f9cf0'}"><canvas aria-hidden="true"></canvas>${tab==='char'?`<i class="ts">${c.t.split(' ').map(q=>`<svg aria-hidden="true"><use href="#i-${q}"/></svg>`).join('')}</i>`:''}<b>${tab==='isle'?c.isle:tab==='bud'?TT.bud[c.k]:c.name}</b><small></small></button>`).join('');tiles=[...$('chars').children];tilesUI();pick()}
+function tilesUI(){for(const b of tiles){const c=itemOf(b.dataset.k),no=!isOpen(c.k),sub=tab==='char'?c.animal:tab==='isle'?TT.isleOf(c):tab==='bud'?TT.sea[c.sea][0]:TT.tabs.trail,lock=tab==='bud'?sub:c.q!==undefined?TT.road(c.q):c.stamp?TT.stp(c.stamp):TT.med(c.cost);b.classList.toggle('locked',no);b.classList.toggle('can',no&&ready(c));b._d=0;b.setAttribute('aria-label',(tab==='isle'?c.isle:nameOf(c))+(no?tab==='bud'?', '+sub:TT.lockA(lock):'')+(tab==='char'?', '+c.t.split(' ').map(q=>TT.sk[q]).join(', '):''));b.lastChild.innerHTML=no?`<svg aria-hidden="true"><use href="#i-lock"/></svg>${lock}`:sub}
   $('smed').textContent=medals;$('sst').textContent=stamps;$('stmp').textContent=TT.stMore(Math.max(0,(TRAILS.find(c=>c.stamp&&!openT.has(c.k))||CHARS.find(c=>c.stamp&&!opened.has(c.k))||{stamp:0}).stamp-stamps));todayUI('dl');giftUI();roadUI();navUI()}
 /* the row of doors at the bottom; a red spot says that something can be taken there */
 const DOORS=[['dress','i-dress'],['daily','i-list'],['road','i-chest'],['gift','i-gift'],['map','i-map']];let sheet='';
@@ -1519,6 +1521,7 @@ function endUI(){const o=goods()[0],n=Math.min(30,run.med),d=$('dbl');$('emed').
 $('dbl').addEventListener('click',()=>{if(state!=='over'||run.dbl||busy)return;audio();const n=Math.min(30,run.med),f=()=>{run.dbl=n;medals+=n;saveLS();endUI();sfx.medal();if(!RM)$('emed').animate([{transform:'scale(1.5)'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'});$('again').focus()};HOST.mark?.('rewarded','more-medals','interact');prefs.adFree?f():showAd(TT.adMed,f,()=>{if(!RM)$('dbl').animate([0,-6,6,-3,3,0].map(x=>({transform:`translateX(${x}px)`})),320)})});
 /* straight to the thing that can be opened now */
 function toGoods(){const o=goods()[0];if(!o||medals<o.c.cost)return;if(sheet!=='dress')openS('dress');tab=o.t;tryOn={};buildTiles();const b=tiles.find(b=>b.dataset.k===o.c.k);b.click();b.scrollIntoView({block:'nearest'})}
+$('wDbl').addEventListener('click',()=>{if(state!=='won'||busy||$('wDbl').hidden)return;audio();const f=()=>{medals+=10;saveLS();$('wDbl').hidden=true;$('wL').lastChild.textContent=TT.wL(20);$('hmed').textContent=medals;sfx.medal();if(!RM)$('wL').animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'});$('wGo').focus()};HOST.mark?.('rewarded','sea-medals','interact');prefs.adFree?f():showAd(TT.adMed,f,()=>{if(!RM)$('wDbl').animate([0,-6,6,-3,3,0].map(x=>({transform:`translateX(${x}px)`})),320)})});
 $('again').addEventListener('click',go);$('wGo').addEventListener('click',go);$('sail').addEventListener('click',go);$('wStay').addEventListener('click',()=>{audio();stay()});$('change').addEventListener('click',()=>{leave();openS('dress');toGoods()});$('eroad').addEventListener('click',()=>{leave();openS('road')});
 const endP={x:0,y:0,ang:0,c:'',cdk:'',ch:null,name:'',pers:.4,stun:1,warp:0};
 function drawWon(t){const c=$('wonpv'),w=c.clientWidth,h=c.clientHeight;if(!w)return;fit(c,w,h);const g=softCtx(c),ch=myCh(),S=SPR[ch.deco],n=seaOf(at+1).buds;g.setTransform(dpr,0,0,dpr,0,0);drawSea(g,0,0,w,h,t);isle(g,rrPath(w*.12,h*.3,w*.5,h*.5,18),ch);for(const[x,y,i,z]of[[.19,.62,0,1],[.36,.74,3,.92],[.2,.78,1,1],[.54,.74,2,1]])sprite(g,S[i],w*x,h*y,z,RM?0:Math.sin(t*1.7+x*9)*.05);
